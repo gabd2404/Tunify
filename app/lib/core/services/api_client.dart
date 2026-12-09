@@ -3,7 +3,7 @@ import 'package:tunify_app/core/errors/app_exception.dart';
 import 'package:tunify_app/core/utils/session.dart';
 
 class ApiClient {
-  final host = "http://95.179.251.46/api";
+  final host = "http://api.example.com/api"; //Your host api endpoint
   final dio = Dio(); // With default `Options`.
   final session = Session();
 
