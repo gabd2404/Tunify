@@ -1,18 +1,8 @@
-## 📱 App Screenshots
+📱 App Screenshots
 
 Explore the Tunify mobile application.
 
-\<table> \<tr> \<td align="center"> \<b>🏠 Home\</b>\<br /> \<img src="screenshots/home_screen.webp" width="240"
-                alt="Tunify Home Screen" /> \</td> \<td align="center"> \<b>🔎 Search\</b>\<br /> \<img
-                src="screenshots/search_screen.webp" width="240" alt="Tunify Search Screen" /> \</td> \</tr> \<tr> \<td
-            align="center"> \<b>🎤 Artist Details\</b>\<br /> \<img src="screenshots/artist_screen.webp" width="240"
-                alt="Artist Details" /> \</td> \<td align="center"> \<b>▶️ Music Player\</b>\<br /> \<img
-                src="screenshots/player_screen.webp" width="240" alt="Music Player" /> \</td> \</tr> \<tr> \<td
-            align="center"> \<b>❤️ Favorite Songs\</b>\<br /> \<img src="screenshots/favorite_songs.webp" width="240"
-                alt="Favorite Songs" /> \</td> \<td align="center"> \<b>👤 User Profile\</b>\<br /> \<img
-                src="screenshots/profile_screen.webp" width="240" alt="User Profile" /> \</td> \</tr> \</table>
-
-
+<table>   <tr>     <td align="center">       <b>🏠 Home</b><br/>       <img src="screenshots/home_screen.png" width="240" alt="Tunify Home Screen"/>     </td>     <td align="center">       <b>🔎 Search</b><br/>       <img src="screenshots/search_screen.png" width="240" alt="Tunify Search Screen"/>     </td>   </tr>   <tr>     <td align="center">       <b>🎤 Artist Details</b><br/>       <img src="screenshots/artist_screen.png" width="240" alt="Artist Details"/>     </td>     <td align="center">       <b>▶️ Music Player</b><br/>       <img src="screenshots/player_screen.png" width="240" alt="Music Player"/>     </td>   </tr>   <tr>     <td align="center">       <b>❤️ Favorite Songs</b><br/>       <img src="screenshots/favorite_songs.png" width="240" alt="Favorite Songs"/>     </td>     <td align="center">       <b>👤 User Profile</b><br/>       <img src="screenshots/profile_screen.png" width="240" alt="User Profile"/>     </td>   </tr> </table>
 ## 1. Prerequisites
 
 Before installing Tunify, make sure you have the following installed:
@@ -66,9 +56,9 @@ You can install Redis using Docker:
 
 ```bash
 docker run -d \
---name tunify-redis \
--p 6379:6379 \
-redis:alpine
+  --name tunify-redis \
+  -p 6379:6379 \
+  redis:alpine
 ```
 
 Test the connection:
