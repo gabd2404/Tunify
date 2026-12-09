@@ -73,6 +73,9 @@ class PlayerService extends ChangeNotifier {
     //If video on youtube not found they go to next song call again next 
     if(track.youtubeId == 'todo' || track.youtubeId == 'not_found') {
       QueueService.instance.remove(videosId[index]);
+      if(index >= videosId.length) {
+        QueueService.instance.currentIndex = -1;
+      }
       next();
       return;
     }

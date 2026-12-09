@@ -69,7 +69,7 @@ class _TrackStateCardWidget extends State<TrackCardWidget> {
               SizedBox(width: 10),
               GestureDetector(
                 onTap: () {
-                  if(PlayerService.instance.controller != null) {
+                  if (PlayerService.instance.controller != null) {
                     PipService.instance.stop();
                   }
                   PipPlayer(trackId: trackId).startPip();
@@ -78,18 +78,27 @@ class _TrackStateCardWidget extends State<TrackCardWidget> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.70,
-                      child: Text(
-                        overflow: TextOverflow.ellipsis,
-                        widget.track.name,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                        ),
-                      ),
+                    ListenableBuilder(
+                      listenable: PlayerService.instance,
+                      builder: (context, child) {
+                        final indexQueue = QueueService.instance.currentIndex;
+                        final indexTrackId = QueueService.instance.videosId.indexOf(widget.track.trackId);
+
+                        return SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.70,
+                          child: Text(
+                            overflow: TextOverflow.ellipsis,
+                            widget.track.name,
+                            style: TextStyle(
+                              color: (indexQueue == indexTrackId) ? Colors.green : Colors.white,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                          ),
+                        );
+                      },
                     ),
+
                     SizedBox(
                       width: MediaQuery.of(context).size.width / 2,
 
@@ -152,8 +161,6 @@ class _TrackStateCardWidget extends State<TrackCardWidget> {
               ),
             ],
           ),
-
-          
         ],
       ),
     );
