@@ -29,9 +29,11 @@ class PlayerService extends ChangeNotifier {
   void prev() async {
     final index = QueueService.instance.currentIndex - 1;
     final videosId = QueueService.instance.videosId;
+    final videosNum = (videosId.length - 1).toInt();
+
     TrackModel track;
 
-    if(index < 0){
+    if(index < 0 || index >= videosNum){
       debugPrint("Queue limit reached not equal to -1!");
       return;
     }
@@ -57,9 +59,10 @@ class PlayerService extends ChangeNotifier {
   void next() async {
     final index = QueueService.instance.currentIndex + 1;
     final videosId = QueueService.instance.videosId;
+    final videosNum = (videosId.length - 1).toInt();
     TrackModel track;
 
-    if(index >= videosId.length){
+    if(index >= videosNum){
       debugPrint("new index $index is > videoId last index!");
       return;
     }
@@ -73,9 +76,11 @@ class PlayerService extends ChangeNotifier {
     //If video on youtube not found they go to next song call again next 
     if(track.youtubeId == 'todo' || track.youtubeId == 'not_found') {
       QueueService.instance.remove(videosId[index]);
-      if(index >= videosId.length) {
+
+      if(index >= videosNum) {
         QueueService.instance.currentIndex = -1;
       }
+
       next();
       return;
     }
